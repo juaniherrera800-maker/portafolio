@@ -3,48 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f0e8" />
+    <meta name="theme-color" content="#f7f4ec" />
+
+    <title>Juan Herrera | Menús digitales y páginas web</title>
     <meta
       name="description"
-      content="Cartas digitales con QR y páginas web personalizadas para negocios."
+      content="Diseño menús digitales con QR y páginas web para restaurantes, cafeterías y negocios. Mostrá mejor tu negocio en internet."
     />
-    <title>Juan | Diseño Web & Cartas Digitales</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <style>
       :root {
-        --cream: #f4f0e8;
-        --paper: #fbf9f5;
-        --ink: #20231f;
-        --muted: #77776e;
-        --line: #ded9ce;
-        --gold: #a47c50;
-        --dark-gold: #c8a77f;
-        --container: 1160px;
+        --background: #f7f4ec;
+        --surface: #fffdf8;
+        --surface-dark: #eae6da;
+        --green: #193c30;
+        --green-light: #285342;
+        --gold: #b28b4b;
+        --text: #252a25;
+        --muted: #77786f;
+        --border: #e6e1d5;
+        --radius: 22px;
+        --shadow: 0 14px 40px rgba(35, 47, 37, 0.07);
       }
 
       * {
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
       }
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 85px;
+        scroll-padding-top: 100px;
       }
 
       body {
-        margin: 0;
-        background: var(--cream);
-        color: var(--ink);
+        background: var(--background);
+        color: var(--text);
         font-family: "DM Sans", sans-serif;
-        line-height: 1.7;
-        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
       }
 
       a {
@@ -52,120 +56,164 @@
         text-decoration: none;
       }
 
-      button {
-        font: inherit;
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
       }
 
       .container {
-        width: min(var(--container), calc(100% - 48px));
+        width: min(1120px, 90%);
         margin: auto;
+      }
+
+      .section {
+        padding: 100px 0;
       }
 
       .eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         color: var(--gold);
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 2px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 1.7px;
         text-transform: uppercase;
+        margin-bottom: 17px;
       }
 
       .eyebrow::before {
         content: "";
-        width: 24px;
-        height: 1px;
-        background: currentColor;
+        width: 23px;
+        height: 2px;
+        background: var(--gold);
       }
 
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        padding: 14px 19px;
-        background: var(--ink);
-        color: white;
-        border: 1px solid var(--ink);
-        font-size: 12px;
-        font-weight: 600;
-        transition: 0.25s;
+      .section-heading {
+        max-width: 650px;
+        margin-bottom: 45px;
       }
 
-      .button:hover {
-        background: transparent;
-        color: var(--ink);
+      .section-heading h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        line-height: 1.15;
+        letter-spacing: -1.7px;
+        color: var(--green);
+        margin-bottom: 16px;
       }
 
-      /* NAVEGACIÓN */
+      .section-heading p {
+        color: var(--muted);
+        font-size: 1.02rem;
+        max-width: 570px;
+      }
+
+      /* HEADER */
 
       header {
         position: sticky;
         top: 0;
-        z-index: 10;
-        background: rgba(244, 240, 232, 0.95);
-        border-bottom: 1px solid var(--line);
+        z-index: 100;
+        background: rgba(247, 244, 236, 0.93);
         backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(230, 225, 213, 0.8);
       }
 
-      nav {
-        min-height: 74px;
+      .navbar {
+        min-height: 78px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 25px;
       }
 
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
+      .logo {
+        font-family: "Manrope", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--green);
+        white-space: nowrap;
       }
 
-      .brand-mark {
-        width: 36px;
-        height: 36px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--ink);
-        border-radius: 50%;
-        font:
-          22px "Playfair Display",
-          Georgia,
-          serif;
+      .logo span {
+        color: var(--gold);
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 27px;
-        font-size: 12px;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #565b53;
+        font-size: 0.91rem;
+        font-weight: 600;
+        transition: color 0.2s;
       }
 
       .nav-links a:hover {
         color: var(--gold);
       }
 
-      .nav-links .nav-contact {
-        padding: 11px 15px;
-        background: var(--ink);
+      .nav-contact {
+        background: var(--green);
+        color: white !important;
+        padding: 11px 19px;
+        border-radius: 50px;
+      }
+
+      .nav-contact:hover {
+        background: var(--green-light);
+      }
+
+      /* BUTTONS */
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 15px 23px;
+        border-radius: 50px;
+        font-size: 0.94rem;
+        font-weight: 700;
+        transition:
+          transform 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-primary {
+        background: var(--green);
         color: white;
+        box-shadow: 0 8px 22px rgba(25, 60, 48, 0.15);
       }
 
-      .nav-links .nav-contact:hover {
-        background: var(--gold);
+      .btn-primary:hover {
+        background: var(--green-light);
       }
 
-      /* PORTADA */
+      .btn-secondary {
+        border: 1px solid var(--border);
+        color: var(--green);
+        background: rgba(255, 253, 248, 0.65);
+      }
+
+      .btn-secondary:hover {
+        background: white;
+      }
+
+      /* HERO */
 
       .hero {
-        padding: 88px 0 78px;
-        border-bottom: 1px solid var(--line);
+        padding: 105px 0 95px;
+        overflow: hidden;
       }
 
       .hero-grid {
@@ -175,825 +223,761 @@
         gap: 65px;
       }
 
-      h1 {
-        max-width: 690px;
-        margin: 22px 0;
-        font:
-          400 clamp(48px, 6vw, 78px)/1.07 "Playfair Display",
-          Georgia,
-          serif;
-        letter-spacing: -1.7px;
+      .hero-content h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+        line-height: 1.07;
+        letter-spacing: -3px;
+        color: var(--green);
+        margin-bottom: 25px;
       }
 
-      h1 em {
+      .hero-content h1 span {
         color: var(--gold);
-        font-weight: 400;
       }
 
-      .hero-copy {
-        max-width: 470px;
+      .hero-description {
+        max-width: 540px;
         color: var(--muted);
-        font-size: 14px;
-        line-height: 1.95;
+        font-size: 1.08rem;
+        line-height: 1.8;
+        margin-bottom: 32px;
       }
 
       .hero-actions {
         display: flex;
-        align-items: center;
         flex-wrap: wrap;
-        gap: 23px;
-        margin-top: 28px;
-      }
-
-      .text-link {
-        font-size: 12px;
-        font-weight: 700;
-        border-bottom: 1px solid var(--gold);
-        padding-bottom: 5px;
+        gap: 13px;
+        margin-bottom: 28px;
       }
 
       .hero-note {
-        margin-top: 37px;
-        padding-top: 17px;
-        border-top: 1px solid var(--line);
         color: var(--muted);
-        font-size: 9px;
-        letter-spacing: 1px;
+        font-size: 0.84rem;
       }
 
-      .hero-art {
-        min-height: 405px;
+      .hero-note strong {
+        color: var(--green);
+      }
+
+      .hero-visual {
         position: relative;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        background: #e7e0d3;
-        border-radius: 200px 200px 4px 4px;
-      }
-
-      .hero-art::before,
-      .hero-art::after {
-        content: "";
-        position: absolute;
-        border: 1px solid rgba(32, 35, 31, 0.16);
-        border-radius: 50%;
-      }
-
-      .hero-art::before {
-        width: 260px;
-        height: 260px;
-      }
-
-      .hero-art::after {
-        width: 330px;
-        height: 330px;
-        opacity: 0.65;
-      }
-
-      .menu-demo {
-        position: relative;
-        z-index: 1;
-        width: 230px;
-        padding: 24px 22px;
-        background: var(--paper);
-        box-shadow: 0 24px 60px #20231f20;
-        transform: rotate(-4deg);
-      }
-
-      .menu-demo-top,
-      .menu-demo-bottom {
         display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 8px;
-        letter-spacing: 1px;
+        justify-content: center;
+        align-items: center;
+        min-height: 440px;
       }
 
-      .menu-demo-top {
-        padding-bottom: 12px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .menu-demo h2 {
-        margin: 23px 0 8px;
-        font:
-          32px/1.08 "Playfair Display",
-          Georgia,
-          serif;
-      }
-
-      .menu-demo p {
-        color: var(--muted);
-        font-size: 10px;
-        line-height: 1.7;
-      }
-
-      .menu-demo-photo {
-        height: 75px;
-        margin: 16px 0 12px;
-        display: grid;
-        place-items: center;
-        background: #e9dfcf;
-        font-size: 30px;
-      }
-
-      .menu-demo-bottom {
-        padding-top: 11px;
-        border-top: 1px solid var(--line);
-      }
-
-      .stamp {
+      .visual-background {
         position: absolute;
-        z-index: 2;
-        right: 7%;
-        bottom: 12%;
-        width: 80px;
-        height: 80px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--gold);
+        width: 390px;
+        height: 390px;
+        background: #e8e2d2;
         border-radius: 50%;
-        background: var(--cream);
-        color: var(--gold);
-        text-align: center;
-        font:
-          13px/1.3 "Playfair Display",
-          Georgia,
-          serif;
-        transform: rotate(8deg);
       }
 
-      /* BENEFICIOS */
+      .phone {
+        position: relative;
+        z-index: 2;
+        width: 245px;
+        padding: 12px;
+        background: #1c211d;
+        border-radius: 34px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+        transform: rotate(-5deg);
+      }
+
+      .phone-screen {
+        background: #fffdf8;
+        min-height: 410px;
+        border-radius: 25px;
+        overflow: hidden;
+        padding-bottom: 18px;
+      }
+
+      .phone-top {
+        background: var(--green);
+        color: white;
+        padding: 27px 17px 23px;
+        text-align: center;
+      }
+
+      .phone-top small {
+        display: block;
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        opacity: 0.7;
+        margin-bottom: 5px;
+      }
+
+      .phone-top h3 {
+        font-family: "Manrope", sans-serif;
+        font-size: 1.35rem;
+      }
+
+      .phone-top p {
+        font-size: 0.7rem;
+        opacity: 0.8;
+        margin-top: 5px;
+      }
+
+      .phone-category {
+        display: flex;
+        gap: 7px;
+        padding: 15px 12px;
+        overflow: hidden;
+      }
+
+      .phone-category span {
+        background: #eee9dc;
+        color: var(--green);
+        border-radius: 30px;
+        padding: 6px 10px;
+        font-size: 0.62rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .phone-product {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 12px 11px;
+        padding: 9px;
+        background: white;
+        border: 1px solid #eee9dc;
+        border-radius: 12px;
+      }
+
+      .product-image {
+        width: 59px;
+        height: 55px;
+        flex-shrink: 0;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #c9a56e, #75543a);
+      }
+
+      .product-image.second {
+        background: linear-gradient(135deg, #b4bd91, #566d47);
+      }
+
+      .product-info strong {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--green);
+      }
+
+      .product-info small {
+        display: block;
+        color: #888;
+        font-size: 0.58rem;
+        line-height: 1.4;
+        margin: 3px 0;
+      }
+
+      .product-info b {
+        color: var(--gold);
+        font-size: 0.68rem;
+      }
+
+      .floating-card {
+        position: absolute;
+        z-index: 3;
+        right: -5px;
+        bottom: 42px;
+        padding: 17px 20px;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        transform: rotate(4deg);
+      }
+
+      .floating-card strong {
+        display: block;
+        color: var(--green);
+        font-size: 0.85rem;
+      }
+
+      .floating-card span {
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+
+      /* BENEFITS */
 
       .benefits {
+        padding: 28px 0;
+        background: var(--green);
+        color: white;
+      }
+
+      .benefits-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        padding: 23px 0;
-        border-bottom: 1px solid var(--line);
+        gap: 25px;
       }
 
       .benefit {
         display: flex;
-        justify-content: center;
         align-items: center;
-        gap: 12px;
-        font-size: 12px;
-        font-weight: 600;
+        gap: 14px;
       }
 
-      .benefit + .benefit {
-        border-left: 1px solid var(--line);
-      }
-
-      .benefit span {
-        color: var(--gold);
-        font:
-          22px "Playfair Display",
-          Georgia,
-          serif;
-      }
-
-      /* PORTAFOLIO */
-
-      .portfolio {
-        padding: 94px 0;
-      }
-
-      .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        gap: 30px;
-        margin-bottom: 33px;
-      }
-
-      .section-heading h2,
-      .about h2,
-      .services h2,
-      .process h2,
-      .contact h2 {
-        margin: 14px 0 0;
-        font:
-          400 clamp(38px, 4.5vw, 57px)/1.12 "Playfair Display",
-          Georgia,
-          serif;
-        letter-spacing: -1px;
-      }
-
-      .section-heading > p {
-        max-width: 360px;
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.9;
-      }
-
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 29px;
-      }
-
-      .filter {
-        padding: 10px 15px;
-        border: 1px solid var(--line);
-        border-radius: 30px;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-        font-size: 11px;
-        transition: 0.2s;
-      }
-
-      .filter:hover,
-      .filter.active {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: white;
-      }
-
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 24px;
-      }
-
-      .project[hidden] {
-        display: none;
-      }
-
-      .project-visual {
-        position: relative;
-        height: 310px;
+      .benefit-icon {
+        width: 43px;
+        height: 43px;
         display: grid;
         place-items: center;
-        overflow: hidden;
-        isolation: isolate;
-        background: #e7e0d3;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        font-size: 1.2rem;
+        flex-shrink: 0;
       }
 
-      .project:nth-child(2) .project-visual {
-        background: #e6e2d8;
-      }
-
-      .project:nth-child(3) .project-visual {
-        background: #dce0d7;
-      }
-
-      .project:nth-child(4) .project-visual {
-        background: #252724;
-      }
-
-      .project:nth-child(5) .project-visual {
-        background: #202b22;
-      }
-
-      .project-label {
-        position: absolute;
-        z-index: 2;
-        top: 14px;
-        left: 14px;
-        padding: 7px 10px;
-        background: var(--paper);
-        font-size: 9px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-      }
-
-      /* IMÁGENES DE LOS PROYECTOS */
-
-      .preview {
-        width: 77%;
-        height: 78%;
+      .benefit strong {
         display: block;
-        overflow: hidden;
-        background: var(--paper);
-        border: 1px solid rgba(32, 35, 31, 0.12);
-        border-radius: 3px;
-        box-shadow: 0 18px 45px rgba(32, 35, 31, 0.16);
-        transition: transform 0.35s ease;
+        font-size: 0.92rem;
       }
 
-      .preview img {
+      .benefit small {
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 0.78rem;
+      }
+
+      /* SERVICES */
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .service-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 30px;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+
+      .service-icon {
+        width: 50px;
+        height: 50px;
+        display: grid;
+        place-items: center;
+        background: #eee9dc;
+        border-radius: 15px;
+        color: var(--green);
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+      }
+
+      .service-card h3 {
+        color: var(--green);
+        font-family: "Manrope", sans-serif;
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+      }
+
+      .service-card p {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.75;
+      }
+
+      /* MENU FEATURES */
+
+      .menu-section {
+        background: #eee9dc;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 70px;
+        align-items: center;
+      }
+
+      .menu-copy h2 {
+        font-family: "Manrope", sans-serif;
+        color: var(--green);
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 18px;
+      }
+
+      .menu-copy p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 25px;
+      }
+
+      .feature-list {
+        display: grid;
+        gap: 17px;
+      }
+
+      .feature {
+        display: flex;
+        gap: 13px;
+        align-items: flex-start;
+      }
+
+      .check {
+        width: 25px;
+        height: 25px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 800;
+      }
+
+      .feature strong {
         display: block;
+        color: var(--green);
+        font-size: 0.95rem;
+        margin-bottom: 2px;
+      }
+
+      .feature small {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .qr-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 25px;
+        padding: 35px;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .qr-card h3 {
+        color: var(--green);
+        font-family: "Manrope", sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+      }
+
+      .qr-card p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+      }
+
+      .qr-visual {
+        width: 170px;
+        height: 170px;
+        margin: auto;
+        padding: 13px;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+      }
+
+      .qr-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .qr-caption {
+        margin-top: 18px;
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+
+      /* PROJECTS */
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .project-card {
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+
+      .project-image {
+        height: 250px;
+        overflow: hidden;
+        background: #e8e2d2;
+      }
+
+      .project-image img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center center;
-        transform: scale(1.14);
-        transition: transform 0.45s ease;
+        display: block;
+        transition: transform 0.5s;
       }
 
-      .project:hover .preview {
-        transform: translateY(-4px);
+      .project-card:hover .project-image img {
+        transform: scale(1.04);
       }
 
-      .project:hover .preview img {
-        transform: scale(1.19);
-      }
-      .project-open {
-        position: absolute;
-        right: 13px;
-        bottom: 13px;
-        z-index: 3;
-        padding: 10px 13px;
-        background: var(--paper);
-        font-size: 11px;
-        font-weight: 700;
-        transition: 0.2s;
+      .project-content {
+        padding: 24px;
       }
 
-      .project-open:hover {
-        background: var(--gold);
-        color: white;
-      }
-
-      .project-info {
-        display: flex;
-        justify-content: space-between;
-        align-items: start;
-        gap: 15px;
-        padding-top: 16px;
-      }
-
-      .project-category {
+      .project-type {
+        display: inline-block;
         color: var(--gold);
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 1px;
         text-transform: uppercase;
+        margin-bottom: 8px;
       }
 
-      .project-info h3 {
-        margin: 5px 0 7px;
-        font:
-          25px "Playfair Display",
-          Georgia,
-          serif;
+      .project-content h3 {
+        color: var(--green);
+        font-family: "Manrope", sans-serif;
+        font-size: 1.35rem;
+        margin-bottom: 7px;
       }
 
-      .project-info p {
-        margin: 0;
+      .project-content p {
         color: var(--muted);
-        font-size: 12px;
-        line-height: 1.8;
+        font-size: 0.9rem;
+        margin-bottom: 17px;
       }
 
-      .project-arrow {
-        flex-shrink: 0;
-        width: 38px;
-        height: 38px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        transition: 0.2s;
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--green);
+        font-weight: 800;
+        font-size: 0.88rem;
       }
 
-      .project:hover .project-arrow {
-        background: var(--ink);
-        color: white;
+      .project-link:hover {
+        color: var(--gold);
       }
 
-      .portfolio-note {
-        margin-top: 28px;
-        padding: 15px 18px;
-        background: #ffffff50;
+      .demo-note {
+        margin-top: 25px;
+        padding: 17px 20px;
+        background: #f0ecdf;
+        border-radius: 13px;
         color: var(--muted);
-        font-size: 11px;
-        line-height: 1.8;
+        font-size: 0.85rem;
       }
 
-      /* SOBRE MÍ */
+      /* ABOUT */
 
       .about {
-        padding: 78px 0;
-        background: #e9e3d8;
-        border-block: 1px solid var(--line);
+        background: var(--green);
+        color: white;
       }
 
       .about-grid {
         display: grid;
-        grid-template-columns: 0.75fr 1.25fr;
+        grid-template-columns: 0.8fr 1.2fr;
         align-items: center;
-        gap: 80px;
+        gap: 65px;
       }
 
-      .about-visual {
-        min-height: 330px;
+      .about-symbol {
+        min-height: 290px;
         display: grid;
         place-items: center;
-        position: relative;
-        background: #d9d0c0;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 25px;
       }
 
-      .about-visual::before {
-        content: "";
-        position: absolute;
-        width: 225px;
-        height: 225px;
-        border: 1px solid #20231f40;
-        border-radius: 50%;
-      }
-
-      .initial {
-        position: relative;
-        z-index: 1;
-        width: 140px;
-        height: 140px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--paper);
-        font:
-          65px "Playfair Display",
-          Georgia,
-          serif;
-      }
-
-      .about-copy p {
-        max-width: 650px;
-        color: #66665e;
-        font-size: 13px;
-        line-height: 1.95;
-      }
-
-      .signature {
+      .about-symbol span {
+        font-family: "Manrope", sans-serif;
+        font-size: 6rem;
+        font-weight: 800;
         color: var(--gold);
-        font:
-          italic 25px "Playfair Display",
-          Georgia,
-          serif;
       }
 
-      /* SERVICIOS */
-
-      .services {
-        padding: 90px 0;
-        background: var(--paper);
-        border-bottom: 1px solid var(--line);
+      .about .eyebrow {
+        color: #d5b77d;
       }
 
-      .services-grid {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 80px;
+      .about h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
       }
 
-      .services-intro p {
-        max-width: 390px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .service-list {
-        border-top: 1px solid var(--line);
-      }
-
-      .service {
-        display: grid;
-        grid-template-columns: 40px 1fr;
-        gap: 14px;
-        padding: 21px 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .service-num {
-        color: var(--gold);
-        font:
-          21px "Playfair Display",
-          Georgia,
-          serif;
-      }
-
-      .service h3 {
-        margin: 0 0 5px;
-        font-size: 14px;
-      }
-
-      .service p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 12px;
+      .about p {
+        color: rgba(255, 255, 255, 0.75);
         line-height: 1.85;
+        margin-bottom: 16px;
       }
 
-      /* PROCESO */
-
-      .process {
-        padding: 90px 0;
+      .about strong {
+        color: white;
       }
 
-      .process-intro {
-        max-width: 620px;
-        margin-bottom: 36px;
-      }
+      /* PROCESS */
 
-      .process-intro p {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .steps {
+      .process-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        border-block: 1px solid var(--line);
+        gap: 22px;
       }
 
-      .step {
-        padding: 25px 23px 27px 0;
+      .process-card {
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
       }
 
-      .step + .step {
-        padding-left: 23px;
-        border-left: 1px solid var(--line);
-      }
-
-      .step > span {
+      .process-number {
         color: var(--gold);
-        font:
-          32px "Playfair Display",
-          Georgia,
-          serif;
+        font-family: "Manrope", sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
       }
 
-      .step h3 {
-        margin: 12px 0 6px;
-        font-size: 14px;
+      .process-card h3 {
+        color: var(--green);
+        font-family: "Manrope", sans-serif;
+        font-size: 1.1rem;
+        margin-bottom: 9px;
       }
 
-      .step p {
-        margin: 0;
+      .process-card p {
         color: var(--muted);
-        font-size: 12px;
-        line-height: 1.9;
+        font-size: 0.9rem;
+        line-height: 1.7;
       }
 
-      /* CONTACTO */
+      /* CONTACT */
 
       .contact {
-        padding: 80px 0;
-        background: var(--ink);
-        color: var(--paper);
+        padding: 85px 0;
+        background: #eee9dc;
       }
 
-      .contact-grid {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 35px;
+      .contact-box {
+        max-width: 850px;
+        margin: auto;
+        text-align: center;
       }
 
-      .contact .eyebrow {
-        color: var(--dark-gold);
+      .contact-box h2 {
+        color: var(--green);
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(2.1rem, 4vw, 3.2rem);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 17px;
       }
 
-      .contact h2 {
-        max-width: 690px;
+      .contact-box p {
+        color: var(--muted);
+        max-width: 570px;
+        margin: 0 auto 27px;
+        line-height: 1.8;
       }
 
-      .contact h2 em {
-        color: var(--dark-gold);
-      }
-
-      .contact-copy {
-        max-width: 460px;
-        color: #c3c4bc;
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .contact-button {
-        flex-shrink: 0;
-        display: inline-flex;
-        gap: 10px;
-        align-items: center;
-        padding: 15px 19px;
-        background: var(--cream);
-        color: var(--ink);
-        font-size: 12px;
-        font-weight: 700;
-        transition: 0.2s;
-      }
-
-      .contact-button:hover {
-        background: var(--dark-gold);
-      }
+      /* FOOTER */
 
       footer {
-        padding: 23px 0;
-        background: var(--ink);
-        color: #b4b5ad;
-        border-top: 1px solid #ffffff20;
+        padding: 28px 0;
+        background: #142f25;
+        color: white;
       }
 
-      .footer-inner {
+      .footer-content {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 15px;
-        font-size: 10px;
+        justify-content: space-between;
+        gap: 20px;
       }
 
       .footer-brand {
-        color: var(--paper);
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
       }
 
-      /* TABLET */
+      .footer-brand span {
+        color: var(--gold);
+      }
+
+      footer p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.82rem;
+      }
+
+      .footer-link {
+        color: white;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .footer-link:hover {
+        color: #d5b77d;
+      }
+
+      /* RESPONSIVE */
 
       @media (max-width: 850px) {
-        .hero-grid {
-          gap: 28px;
-        }
-
-        .hero-art {
-          min-height: 340px;
-        }
-
-        .menu-demo {
-          width: 195px;
-        }
-
-        .menu-demo h2 {
-          font-size: 28px;
-        }
-
-        .about-grid,
-        .services-grid {
-          gap: 38px;
-        }
-
-        .project-visual {
-          height: 270px;
-        }
-
-        .preview {
-          width: 82%;
-          height: 76%;
-        }
-      }
-
-      /* CELULARES */
-
-      @media (max-width: 600px) {
-        .container {
-          width: calc(100% - 32px);
-        }
-
-        nav {
-          min-height: 65px;
-        }
-
-        .brand {
-          font-size: 10px;
-          gap: 7px;
-        }
-
-        .brand-mark {
-          width: 31px;
-          height: 31px;
-        }
-
-        .nav-links {
-          gap: 0;
-        }
-
-        .nav-links > a:not(.nav-contact) {
-          display: none;
-        }
-
-        .nav-links .nav-contact {
-          padding: 10px 12px;
-          font-size: 10px;
+        .hero-grid,
+        .menu-grid,
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 45px;
         }
 
         .hero {
-          padding: 54px 0 40px;
+          padding-top: 75px;
         }
 
-        .hero-grid {
-          grid-template-columns: 1fr;
-          gap: 30px;
+        .hero-visual {
+          min-height: 410px;
         }
 
-        h1 {
-          font-size: clamp(45px, 12vw, 63px);
+        .visual-background {
+          width: 340px;
+          height: 340px;
         }
 
-        .hero-copy {
-          font-size: 13px;
+        .menu-grid {
+          gap: 35px;
         }
 
-        .hero-art {
-          min-height: 320px;
+        .about-symbol {
+          min-height: 190px;
         }
 
-        .hero-note {
-          font-size: 8px;
+        .about-symbol span {
+          font-size: 4.5rem;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .section {
+          padding: 75px 0;
         }
 
-        .benefits {
-          grid-template-columns: 1fr;
-          padding: 10px 0;
+        .navbar {
+          min-height: 70px;
         }
 
-        .benefit {
-          justify-content: flex-start;
-          padding: 8px 0;
+        .nav-links {
+          gap: 15px;
         }
 
-        .benefit + .benefit {
-          border-left: 0;
+        .nav-links a {
+          font-size: 0.78rem;
         }
 
-        .portfolio,
-        .process {
-          padding: 62px 0;
+        .nav-links a:not(.nav-contact) {
+          display: none;
         }
 
-        .section-heading {
-          align-items: flex-start;
+        .nav-contact {
+          padding: 10px 16px;
+        }
+
+        .hero {
+          padding: 65px 0 55px;
+        }
+
+        .hero-content h1 {
+          font-size: clamp(2.55rem, 11vw, 3.5rem);
+          letter-spacing: -2px;
+        }
+
+        .hero-description {
+          font-size: 0.98rem;
+        }
+
+        .hero-actions {
           flex-direction: column;
-          gap: 12px;
+          align-items: stretch;
         }
 
-        .section-heading h2,
-        .about h2,
-        .services h2,
-        .process h2,
-        .contact h2 {
-          font-size: 40px;
+        .btn {
+          width: 100%;
         }
 
-        .project-grid {
+        .hero-visual {
+          min-height: 370px;
+        }
+
+        .visual-background {
+          width: 290px;
+          height: 290px;
+        }
+
+        .phone {
+          width: 220px;
+        }
+
+        .floating-card {
+          right: -2px;
+          bottom: 15px;
+        }
+
+        .benefits-grid {
           grid-template-columns: 1fr;
-          gap: 30px;
+          gap: 20px;
         }
 
-        .project-visual {
-          height: 285px;
-        }
-
-        .preview {
-          width: 82%;
-          height: 76%;
-        }
-
-        .about {
-          padding: 60px 0;
-        }
-
-        .about-grid,
-        .services-grid {
-          grid-template-columns: 1fr;
-          gap: 28px;
-        }
-
-        .about-visual {
-          min-height: 250px;
-        }
-
-        .initial {
-          width: 115px;
-          height: 115px;
-          font-size: 53px;
-        }
-
-        .services {
-          padding: 62px 0;
-        }
-
-        .steps {
+        .services-grid,
+        .projects-grid,
+        .process-grid {
           grid-template-columns: 1fr;
         }
 
-        .step {
-          padding: 21px 0;
+        .service-card,
+        .process-card {
+          padding: 24px;
         }
 
-        .step + .step {
-          padding-left: 0;
-          border-left: 0;
-          border-top: 1px solid var(--line);
+        .project-image {
+          height: 220px;
         }
 
-        .contact {
-          padding: 60px 0;
+        .qr-card {
+          padding: 27px 18px;
         }
 
-        .contact-grid {
-          align-items: flex-start;
+        .footer-content {
           flex-direction: column;
-        }
-
-        .footer-inner {
-          align-items: flex-start;
-          flex-direction: column;
+          text-align: center;
         }
       }
 
@@ -1006,570 +990,575 @@
         *::before,
         *::after {
           transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
 
   <body>
+    <!-- HEADER -->
     <header>
-      <nav class="container" aria-label="Navegación principal">
-        <a class="brand" href="#inicio">
-          <span class="brand-mark">J.</span>
-          <span>Juan · Diseño Web</span>
-        </a>
+      <div class="container navbar">
+        <a href="#inicio" class="logo"
+          >Juan <span>·</span> Soluciones digitales</a
+        >
 
-        <div class="nav-links">
-          <a href="#proyectos">Proyectos</a>
+        <nav class="nav-links">
           <a href="#servicios">Servicios</a>
+          <a href="#proyectos">Proyectos</a>
           <a href="#sobre-mi">Sobre mí</a>
-          <a class="nav-contact" href="#contacto">Hablemos ↗</a>
-        </div>
-      </nav>
+          <a href="#contacto" class="nav-contact">Hablemos</a>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <!-- PORTADA -->
+      <!-- HERO -->
       <section class="hero" id="inicio">
         <div class="container hero-grid">
-          <div>
-            <span class="eyebrow">Diseño web · Cartas digitales</span>
+          <div class="hero-content">
+            <span class="eyebrow">Diseño y desarrollo web</span>
 
-            <h1>Tu negocio, presentado de una forma <em>única.</em></h1>
+            <h1>Tu negocio merece una mejor <span>presencia digital.</span></h1>
 
-            <p class="hero-copy">
-              Soy Juan, diseñador web. Creo cartas digitales con QR y páginas
-              personalizadas para restaurantes, cafeterías, bares y eventos, con
-              una imagen cuidada y una experiencia sencilla para tus clientes.
+            <p class="hero-description">
+              Diseño menús digitales con QR y páginas web para restaurantes,
+              cafeterías, hamburgueserías y otros negocios que quieren mostrarse
+              mejor en internet.
             </p>
 
             <div class="hero-actions">
-              <a class="button" href="#proyectos">
-                Ver mis proyectos <span>↗</span>
+              <a
+                href="https://wa.me/5491139550093?text=Hola%20Juan%2C%20quiero%20consultarte%20por%20un%20men%C3%BA%20digital%20o%20una%20p%C3%A1gina%20web."
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Hablemos de tu proyecto <span>↗</span>
               </a>
-              <a class="text-link" href="#contacto">Hablemos de tu idea ↗</a>
+
+              <a href="#proyectos" class="btn btn-secondary"> Ver proyectos </a>
             </div>
 
-            <div class="hero-note">
-              DISEÑO PERSONALIZADO · ADAPTADO A CELULARES · CONTACTO DIRECTO
-              CONMIGO
-            </div>
+            <p class="hero-note">
+              <strong>Diseños personalizados</strong> · Adaptados a celulares
+            </p>
           </div>
 
-          <div
-            class="hero-art"
-            aria-label="Ejemplo ilustrativo de una carta digital"
-          >
-            <div class="menu-demo">
-              <div class="menu-demo-top">
-                <span>Una carta a tu medida</span>
-                <span>01 / 25</span>
-              </div>
+          <div class="hero-visual">
+            <div class="visual-background"></div>
 
-              <h2>El sabor<br />también entra<br />por los ojos.</h2>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-top">
+                  <small>MENÚ DIGITAL</small>
+                  <h3>Casa Verde</h3>
+                  <p>Sabores para disfrutar</p>
+                </div>
 
-              <p>
-                Una presentación clara y atractiva para destacar lo mejor de tu
-                negocio.
-              </p>
+                <div class="phone-category">
+                  <span>Hamburguesas</span>
+                  <span>Entradas</span>
+                  <span>Bebidas</span>
+                </div>
 
-              <div class="menu-demo-photo">✳</div>
+                <div class="phone-product">
+                  <div class="product-image"></div>
+                  <div class="product-info">
+                    <strong>Hamburguesa clásica</strong>
+                    <small>Carne, cheddar y vegetales</small>
+                    <b>Consultar precio</b>
+                  </div>
+                </div>
 
-              <div class="menu-demo-bottom">
-                <span>DISEÑO DIGITAL</span>
-                <span>HECHO A MEDIDA</span>
+                <div class="phone-product">
+                  <div class="product-image second"></div>
+                  <div class="product-info">
+                    <strong>Opción especial</strong>
+                    <small>Una combinación de la casa</small>
+                    <b>Consultar precio</b>
+                  </div>
+                </div>
+
+                <div class="phone-product">
+                  <div class="product-image"></div>
+                  <div class="product-info">
+                    <strong>Combo completo</strong>
+                    <small>Una opción para compartir</small>
+                    <b>Consultar precio</b>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="stamp">Diseño<br />con intención</div>
+            <div class="floating-card">
+              <strong>Tu menú, online</strong>
+              <span>Acceso desde un código QR</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- BENEFICIOS -->
-      <section
-        class="container benefits"
-        aria-label="Características del servicio"
-      >
-        <div class="benefit"><span>01</span> Diseños personalizados</div>
-        <div class="benefit"><span>02</span> Pensados para celulares</div>
-        <div class="benefit"><span>03</span> Acceso mediante QR</div>
+      <!-- BENEFITS -->
+      <section class="benefits">
+        <div class="container benefits-grid">
+          <div class="benefit">
+            <div class="benefit-icon">📱</div>
+            <div>
+              <strong>Diseño adaptable</strong>
+              <small>Se ve bien desde cualquier celular</small>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">✦</div>
+            <div>
+              <strong>Identidad propia</strong>
+              <small>Un diseño pensado para tu negocio</small>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">↗</div>
+            <div>
+              <strong>Fácil de compartir</strong>
+              <small>Un enlace para mostrar tus productos</small>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- PROYECTOS -->
-      <section class="portfolio" id="proyectos">
+      <!-- SERVICES -->
+      <section class="section" id="servicios">
         <div class="container">
           <div class="section-heading">
-            <div>
-              <span class="eyebrow">Proyectos seleccionados</span>
-              <h2>Cada negocio tiene<br />su propia identidad.</h2>
-            </div>
-
+            <span class="eyebrow">Qué puedo hacer</span>
+            <h2>Soluciones digitales para tu negocio.</h2>
             <p>
-              Explorá ejemplos de cartas digitales y páginas para eventos. Cada
-              propuesta tiene su propio estilo y puede adaptarse a las
-              necesidades de cada negocio.
+              Cada proyecto se desarrolla teniendo en cuenta el tipo de negocio,
+              su identidad y lo que necesita comunicar.
             </p>
           </div>
 
-          <div class="filters" role="group" aria-label="Filtrar proyectos">
-            <button
-              class="filter active"
-              data-filtro="todos"
-              aria-pressed="true"
-            >
-              Todos
-            </button>
-            <button class="filter" data-filtro="cartas" aria-pressed="false">
-              Cartas gastronómicas
-            </button>
-            <button class="filter" data-filtro="eventos" aria-pressed="false">
-              Eventos & nightlife
-            </button>
-          </div>
-
-          <div class="project-grid">
-            <!-- RESTAURANTE -->
-            <article class="project" data-categoria="cartas">
-              <div class="project-visual">
-                <span class="project-label">01 / Gastronomía</span>
-
-                <a
-                  class="preview"
-                  href="https://restaurante-xi-three.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver carta de restaurante"
-                >
-                  <img
-                    src="assets/resto.png"
-                    alt="Vista previa del menú digital de restaurante"
-                    loading="lazy"
-                  />
-                </a>
-
-                <a
-                  class="project-open"
-                  href="https://restaurante-xi-three.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver proyecto ↗
-                </a>
-              </div>
-
-              <a
-                href="https://restaurante-xi-three.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="project-info">
-                  <div>
-                    <span class="project-category">Restaurante</span>
-                    <h3>Una carta con identidad</h3>
-                    <p>
-                      Una propuesta para presentar platos, categorías y precios
-                      de forma clara y atractiva.
-                    </p>
-                  </div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">▤</div>
+              <h3>Menús digitales con QR</h3>
+              <p>
+                Una carta online para que tus clientes puedan consultar
+                productos, categorías, descripciones y precios desde su celular.
+              </p>
             </article>
 
-            <!-- CAFETERÍA -->
-            <article class="project" data-categoria="cartas">
-              <div class="project-visual">
-                <span class="project-label">02 / Café & pausa</span>
-
-                <a
-                  class="preview"
-                  href="https://cafeteria-two-ruby.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver carta de cafetería"
-                >
-                  <img
-                    src="assets/cafe.png"
-                    alt="Vista previa del menú digital de cafetería"
-                    loading="lazy"
-                  />
-                </a>
-
-                <a
-                  class="project-open"
-                  href="https://cafeteria-two-ruby.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver proyecto ↗
-                </a>
-              </div>
-
-              <a
-                href="https://cafeteria-two-ruby.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="project-info">
-                  <div>
-                    <span class="project-category">Cafetería</span>
-                    <h3>Detalles que invitan</h3>
-                    <p>
-                      Una experiencia cálida para mostrar cafés, desayunos,
-                      meriendas y opciones dulces.
-                    </p>
-                  </div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
+            <article class="service-card">
+              <div class="service-icon">⌘</div>
+              <h3>Páginas web para negocios</h3>
+              <p>
+                Una página para presentar tu negocio, mostrar lo que ofrecés,
+                compartir información y facilitar el contacto con tus clientes.
+              </p>
             </article>
 
-            <!-- RESTOBAR -->
-            <article class="project" data-categoria="cartas">
-              <div class="project-visual">
-                <span class="project-label">03 / Cocina & bar</span>
-
-                <a
-                  class="preview"
-                  href="https://restobar-omega.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver carta de restobar"
-                >
-                  <img
-                    src="assets/restobar.png"
-                    alt="Vista previa del menú digital de restobar"
-                    loading="lazy"
-                  />
-                </a>
-
-                <a
-                  class="project-open"
-                  href="https://restobar-omega.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver proyecto ↗
-                </a>
-              </div>
-
-              <a
-                href="https://restobar-omega.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="project-info">
-                  <div>
-                    <span class="project-category">Restobar</span>
-                    <h3>Cocina, tragos y estilo</h3>
-                    <p>
-                      Una carta versátil para combinar hamburguesas, platos,
-                      bebidas y promociones.
-                    </p>
-                  </div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
+            <article class="service-card">
+              <div class="service-icon">▦</div>
+              <h3>Catálogos digitales</h3>
+              <p>
+                Una forma ordenada y visual de presentar productos, servicios,
+                imágenes y toda la información importante.
+              </p>
             </article>
 
-            <!-- BOLICHE -->
-            <article class="project" data-categoria="eventos">
-              <div class="project-visual">
-                <span class="project-label">04 / Nightlife</span>
-
-                <a
-                  class="preview"
-                  href="https://boliche-theta.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver carta de boliche"
-                >
-                  <img
-                    src="assets/boliche.png"
-                    alt="Vista previa de la carta digital del boliche"
-                    loading="lazy"
-                  />
-                </a>
-
-                <a
-                  class="project-open"
-                  href="https://boliche-theta.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver proyecto ↗
-                </a>
-              </div>
-
-              <a
-                href="https://boliche-theta.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="project-info">
-                  <div>
-                    <span class="project-category">Boliche</span>
-                    <h3>Una noche con identidad</h3>
-                    <p>
-                      Una propuesta visual para mostrar tragos, promociones y la
-                      identidad de un espacio nocturno.
-                    </p>
-                  </div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
+            <article class="service-card">
+              <div class="service-icon">✎</div>
+              <h3>Actualizaciones y mejoras</h3>
+              <p>
+                Modificaciones de contenido, ajustes visuales y mejoras para
+                mantener tu sitio actualizado según tus necesidades.
+              </p>
             </article>
-
-            <!-- THE JUNGLE -->
-            <article class="project" data-categoria="eventos">
-              <div class="project-visual">
-                <span class="project-label">05 / Experiencias</span>
-
-                <a
-                  class="preview"
-                  href="https://gingko-swart.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver página de The Jungle"
-                >
-                  <img
-                    src="assets/gingko.png"
-                    alt="Vista previa de la página de The Jungle"
-                    loading="lazy"
-                  />
-                </a>
-
-                <a
-                  class="project-open"
-                  href="https://gingko-swart.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver proyecto ↗
-                </a>
-              </div>
-
-              <a
-                href="https://gingko-swart.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="project-info">
-                  <div>
-                    <span class="project-category">Página para eventos</span>
-                    <h3>The Jungle</h3>
-                    <p>
-                      Una identidad visual inmersiva para comunicar eventos,
-                      ubicación e información importante.
-                    </p>
-                  </div>
-                  <span class="project-arrow">↗</span>
-                </div>
-              </a>
-            </article>
-          </div>
-
-          <div class="portfolio-note">
-            Cada tarjeta muestra una captura de uno de mis proyectos. Seleccioná
-            cualquier vista para abrir la página completa y explorar el diseño.
           </div>
         </div>
       </section>
 
-      <!-- SOBRE MÍ -->
-      <section class="about" id="sobre-mi">
+      <!-- MENU FEATURES -->
+      <section class="section menu-section">
+        <div class="container menu-grid">
+          <div class="menu-copy">
+            <span class="eyebrow">Menús digitales</span>
+
+            <h2>Una carta más práctica y visual para tus clientes.</h2>
+
+            <p>
+              Tus clientes escanean el código QR y acceden al menú desde su
+              celular. Sin necesidad de descargar aplicaciones. Una experiencia
+              sencilla y pensada para mostrar tus productos.
+            </p>
+
+            <div class="feature-list">
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>Diseño personalizado</strong>
+                  <small
+                    >Colores y estilo acordes a la identidad de tu
+                    negocio.</small
+                  >
+                </div>
+              </div>
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>Productos organizados</strong>
+                  <small>Categorías, nombres, descripciones y precios.</small>
+                </div>
+              </div>
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>Adaptado a celulares</strong>
+                  <small>Una navegación cómoda y fácil de entender.</small>
+                </div>
+              </div>
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>Enlace y código QR</strong>
+                  <small
+                    >Una dirección para compartir y un QR para tus mesas.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <h3>Tu menú, a un escaneo</h3>
+            <p>
+              Tus clientes pueden acceder a la carta desde su propio
+              dispositivo.
+            </p>
+
+            <div class="qr-visual">
+              <svg
+                viewBox="0 0 150 150"
+                width="100%"
+                height="100%"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Ilustración decorativa de un código QR"
+              >
+                <rect width="150" height="150" fill="white" />
+                <g fill="#193c30">
+                  <path d="M5 5h42v42H5zM12 12v28h28V12zM19 19h14v14H19z" />
+                  <path
+                    d="M103 5h42v42h-42zM110 12v28h28V12zM117 19h14v14h-14z"
+                  />
+                  <path
+                    d="M5 103h42v42H5zM12 110v28h28v-28zM19 117h14v14H19z"
+                  />
+                  <path
+                    d="M58 5h8v8h-8zM74 5h8v16h-8zM58 21h16v8H58zM82 29h8v8h-8zM58 37h8v16h-8z"
+                  />
+                  <path
+                    d="M5 58h8v8H5zM21 58h16v8H21zM45 58h8v16h-8zM13 74h8v8h-8zM29 74h16v8H29zM5 90h16v8H5z"
+                  />
+                  <path
+                    d="M58 58h8v8h-8zM74 58h8v8h-8zM90 58h8v8h-8zM106 58h8v8h-8zM122 58h8v8h-8z"
+                  />
+                  <path
+                    d="M58 74h16v8H58zM82 74h8v16h-8zM98 74h16v8H98zM122 74h8v16h-8z"
+                  />
+                  <path
+                    d="M58 90h8v8h-8zM74 90h16v8H74zM98 90h8v16h-8zM114 90h16v8h-16z"
+                  />
+                  <path
+                    d="M58 106h8v8h-8zM74 106h8v16h-8zM90 114h16v8H90zM114 106h8v8h-8zM130 106h8v16h-8z"
+                  />
+                  <path
+                    d="M58 130h16v8H58zM82 130h8v8h-8zM98 138h8v8h-8zM114 130h24v8h-24z"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <div class="qr-caption">Escaneá · Consultá · Elegí</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section" id="proyectos">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Algunos trabajos</span>
+            <h2>Diseños para distintos tipos de negocios.</h2>
+            <p>
+              Estos proyectos muestran diferentes estilos y posibilidades de
+              diseño para rubros gastronómicos y de entretenimiento.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/resto.png"
+                  alt="Diseño de página web para restaurante"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-content">
+                <span class="project-type">Restaurante</span>
+                <h3>La Esquina</h3>
+                <p>
+                  Una propuesta visual para presentar platos, categorías y la
+                  identidad de un restaurante.
+                </p>
+                <a
+                  href="https://restaurante-xi-three.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  Ver demostración ↗
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/cafe.png"
+                  alt="Diseño de menú digital para cafetería"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-content">
+                <span class="project-type">Cafetería</span>
+                <h3>Café</h3>
+                <p>
+                  Un estilo cálido y simple para mostrar opciones de café,
+                  desayunos y productos.
+                </p>
+                <a
+                  href="https://cafeteria-two-ruby.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  Ver demostración ↗
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/restobar.png"
+                  alt="Diseño web para restobar"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-content">
+                <span class="project-type">Restobar</span>
+                <h3>Restobar</h3>
+                <p>
+                  Una propuesta de diseño con una estética moderna, pensada para
+                  un ambiente nocturno.
+                </p>
+                <a
+                  href="https://restobar-omega.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  Ver demostración ↗
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/boliche.png"
+                  alt="Diseño de página para boliche"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-content">
+                <span class="project-type">Entretenimiento</span>
+                <h3>Boliche</h3>
+                <p>
+                  Una página enfocada en comunicar eventos, información y
+                  propuestas nocturnas.
+                </p>
+                <a
+                  href="https://boliche-theta.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  Ver demostración ↗
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/gingko.png"
+                  alt="Diseño de página para evento The Jungle"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-content">
+                <span class="project-type">Evento</span>
+                <h3>The Jungle</h3>
+                <p>
+                  Una propuesta visual para comunicar un evento, compartir
+                  información y dirigir consultas.
+                </p>
+                <a
+                  href="https://gingko-swart.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  Ver demostración ↗
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="demo-note">
+            <strong>Una aclaración:</strong> los proyectos publicados son
+            demostraciones creadas para mostrar ejemplos de diseño y desarrollo.
+            Cada trabajo para un negocio se realiza de manera personalizada.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section about" id="sobre-mi">
         <div class="container about-grid">
-          <div class="about-visual" aria-label="Monograma personal">
-            <div class="initial">J.</div>
+          <div class="about-symbol">
+            <span>JH.</span>
           </div>
 
           <div>
-            <span class="eyebrow">Un trato directo y personal</span>
+            <span class="eyebrow">Sobre mí</span>
             <h2>Hola, soy Juan.</h2>
 
-            <div class="about-copy">
-              <p>
-                Me dedico al diseño web y a crear cartas digitales para negocios
-                que quieren presentar mejor sus productos y su propuesta.
-              </p>
-              <p>
-                Me interesa que cada proyecto tenga una identidad propia, que la
-                información sea fácil de encontrar y que la experiencia funcione
-                bien desde el celular. Por eso, adapto cada propuesta al rubro,
-                el contenido y las necesidades del negocio.
-              </p>
-              <p>
-                Si tenés un local o estás preparando un proyecto, podés
-                escribirme directamente para contarme tu idea y evaluar juntos
-                qué necesitás.
-              </p>
-            </div>
-
-            <span class="signature">Juan.</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SERVICIOS -->
-      <section class="services" id="servicios">
-        <div class="container services-grid">
-          <div class="services-intro">
-            <span class="eyebrow">Servicios</span>
-            <h2>Una solución digital a tu medida.</h2>
             <p>
-              El diseño y el contenido se definen según tu negocio. La idea es
-              que tu carta o página sea útil para tus clientes y represente tu
-              marca.
+              Me dedico al diseño y desarrollo de páginas web y menús digitales.
+              Me interesa crear soluciones simples, visuales y funcionales que
+              ayuden a los negocios a presentar mejor lo que ofrecen.
+            </p>
+
+            <p>
+              Trabajo cada proyecto de forma personalizada, prestando atención
+              al diseño, la organización de la información y la experiencia de
+              quienes visitan la página.
+            </p>
+
+            <p>
+              <strong
+                >La idea es que tengas una herramienta digital que represente a
+                tu negocio.</strong
+              >
             </p>
           </div>
-
-          <div class="service-list">
-            <article class="service">
-              <span class="service-num">01</span>
-              <div>
-                <h3>Cartas digitales con QR</h3>
-                <p>
-                  Menús organizados por categorías, con nombres, descripciones,
-                  precios e imágenes según el contenido que necesites mostrar.
-                </p>
-              </div>
-            </article>
-
-            <article class="service">
-              <span class="service-num">02</span>
-              <div>
-                <h3>Diseño personalizado</h3>
-                <p>
-                  Colores, tipografías y estilo visual elegidos para representar
-                  a tu restaurante, cafetería, bar o restobar.
-                </p>
-              </div>
-            </article>
-
-            <article class="service">
-              <span class="service-num">03</span>
-              <div>
-                <h3>Páginas para eventos</h3>
-                <p>
-                  Diseños para comunicar fechas, ubicación, redes sociales,
-                  entradas y detalles importantes de cada evento.
-                </p>
-              </div>
-            </article>
-
-            <article class="service">
-              <span class="service-num">04</span>
-              <div>
-                <h3>Publicación y actualizaciones</h3>
-                <p>
-                  Podemos coordinar la publicación y futuros cambios de precios
-                  o contenido según el alcance acordado para el proyecto.
-                </p>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 
-      <!-- PROCESO -->
-      <section class="process" id="proceso">
+      <!-- PROCESS -->
+      <section class="section">
         <div class="container">
-          <div class="process-intro">
-            <span class="eyebrow">Cómo trabajamos</span>
-            <h2>De tu idea a una página lista.</h2>
+          <div class="section-heading">
+            <span class="eyebrow">Cómo trabajo</span>
+            <h2>Un proceso simple y claro.</h2>
             <p>
-              Un proceso sencillo, con comunicación directa para definir lo que
-              necesitás antes de publicar.
+              Desde la primera consulta hasta la publicación, la idea es que
+              sepas qué estamos haciendo en cada etapa.
             </p>
           </div>
 
-          <div class="steps">
-            <article class="step">
-              <span>01</span>
+          <div class="process-grid">
+            <article class="process-card">
+              <div class="process-number">01</div>
               <h3>Me contás tu idea</h3>
               <p>
-                Hablamos sobre tu negocio, el contenido que querés mostrar y el
-                estilo que te gustaría conseguir.
+                Hablamos sobre tu negocio, qué necesitás mostrar y qué estilo te
+                gustaría conseguir.
               </p>
             </article>
 
-            <article class="step">
-              <span>02</span>
-              <h3>Definimos el diseño</h3>
+            <article class="process-card">
+              <div class="process-number">02</div>
+              <h3>Diseño y desarrollo</h3>
               <p>
-                Organizamos categorías, productos e información y definimos una
-                propuesta visual acorde a tu marca.
+                Preparo una propuesta personalizada y desarrollo la página con
+                la información y el contenido acordados.
               </p>
             </article>
 
-            <article class="step">
-              <span>03</span>
+            <article class="process-card">
+              <div class="process-number">03</div>
               <h3>Revisamos y publicamos</h3>
               <p>
-                Revisamos los detalles y coordinamos la publicación una vez que
-                el contenido esté aprobado.
+                Revisamos el resultado, realizamos los ajustes acordados y
+                dejamos el proyecto publicado para compartir.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- CONTACTO -->
+      <!-- CONTACT -->
       <section class="contact" id="contacto">
-        <div class="container contact-grid">
-          <div>
-            <span class="eyebrow">¿Lo pensamos juntos?</span>
-            <h2>Tu próxima carta digital empieza <em>con una charla.</em></h2>
-            <p class="contact-copy">
-              Contame qué tipo de negocio tenés y qué necesitás. Podemos
-              conversar sobre una propuesta personalizada.
-            </p>
-          </div>
+        <div class="container">
+          <div class="contact-box">
+            <span class="eyebrow">Empecemos</span>
 
-          <a
-            class="contact-button"
-            href="https://wa.me/5491139550093?text=Hola%2C%20Juan.%20Vi%20tu%20portfolio%20y%20quiero%20consultar%20por%20una%20carta%20digital."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Escribime por WhatsApp ↗
-          </a>
+            <h2>¿Tenés un negocio y querés mostrarlo mejor?</h2>
+
+            <p>
+              Contame qué necesitás y vemos juntos qué solución digital puede
+              funcionar mejor para tu negocio. Sin compromiso.
+            </p>
+
+            <a
+              href="https://wa.me/5491139550093?text=Hola%20Juan%2C%20vi%20tu%20portfolio%20y%20quiero%20consultarte%20por%20un%20proyecto."
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribime por WhatsApp ↗
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- PIE DE PÁGINA -->
+    <!-- FOOTER -->
     <footer>
-      <div class="container footer-inner">
-        <a class="footer-brand" href="#inicio">Juan · Diseño Web</a>
-        <span>Cartas digitales y páginas web personalizadas.</span>
-        <span>© <span id="anio"></span> Juan</span>
+      <div class="container footer-content">
+        <div class="footer-brand">Juan <span>·</span> Soluciones digitales</div>
+
+        <p>Diseño y desarrollo web · 2026</p>
+
+        <a
+          href="https://wa.me/5491139550093"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          Contactar ↗
+        </a>
       </div>
     </footer>
-
-    <script>
-      const botones = document.querySelectorAll("[data-filtro]");
-      const proyectos = document.querySelectorAll(".project");
-
-      botones.forEach((boton) => {
-        boton.addEventListener("click", () => {
-          const filtro = boton.dataset.filtro;
-
-          botones.forEach((otro) => {
-            const activo = otro === boton;
-            otro.classList.toggle("active", activo);
-            otro.setAttribute("aria-pressed", String(activo));
-          });
-
-          proyectos.forEach((proyecto) => {
-            proyecto.hidden =
-              filtro !== "todos" && proyecto.dataset.categoria !== filtro;
-          });
-        });
-      });
-
-      document.getElementById("anio").textContent = new Date().getFullYear();
-    </script>
   </body>
 </html>
